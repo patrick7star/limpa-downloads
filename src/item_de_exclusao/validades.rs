@@ -3,7 +3,7 @@ extern crate utilitarios;
 
 // Bibliotecas externas:
 use serde_json::{Deserializer, Map, Value};
-use utilitarios::legivel::{interpreta_string_de_tempo};
+use utilitarios::legivel::{string_to_duration as interpreta_string_de_tempo};
 // Biblioteca padrão do Rust:
 use std::fs::{File};
 use std::time::{Duration};

@@ -4,7 +4,11 @@ Description=Faz uma faixina do diretório Downloads em ambos sistemas Windows e 
 
 [Service]
 Type=oneshot
-ExecStart=/home/dee_dee_dexter/programas/limpa-downloads/target/debug/limpa_downloads
+ExecStart=/home/alice/Documents/códigos/rust-codes/limpa-downloads/target/debug/limpa_downloads
 
 [Install]
 WantedBy=default.target
+
+
+
+
