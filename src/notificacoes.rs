@@ -15,18 +15,20 @@ fn popup_notificacao(nome: &str, icone: &str, duracao: Duration,
    let tempo_de_expiracao = format!("--expire-time={miliseg}");
    let imagem = format!("--icon={icone}");
    let nome_do_programa = format!("--app-name={nome}");
-   let argumentos: [&str; 4] = [
+   let mini_icone_do_app = "--app-icon=user-trash";
+   let argumentos: [&str; 5] = [
       /* a ordem dos argumentos não necessariamente importando, só 
        * que o último tem que ser a mensagem. */
       tempo_de_expiracao.as_str(),
       imagem.as_str(),
+      mini_icone_do_app,
       nome_do_programa.as_str(),
       mensagem
    ];
 
    if o_programa_esta_instalado() {
       // executando comando ...
-      Command::new("notify-send")
+      Command::new(PROGRAMA)
       .args(argumentos.into_iter())
       .spawn().unwrap().wait()?;
    }
@@ -35,14 +37,15 @@ fn popup_notificacao(nome: &str, icone: &str, duracao: Duration,
 }
 
 /* faz uma notificação da atual transição aplicada ao sistema. */
-pub fn informa_n_itens_removidos(total: usize) {
+pub fn informa_n_itens_removidos(total: usize)
+{
    let mensagem = format!("foram deletados {} itens!", total);
    // Emitindo notificação...
    let resultado = popup_notificacao(
-      // nome do programa e seu ícone:
+      // Nome do programa e seu ícone:
       "Limpa Downloads",
-      "computerjanitor",
-      // duração em segundos e sua mensagem:
+      "user-trash",
+      // Duração em segundos e sua mensagem:
       Duration::from_secs(25),
       mensagem.as_str()
    );
